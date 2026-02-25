@@ -1,5 +1,3 @@
-import commonjs from '@rollup/plugin-commonjs';
-import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
 import dts from 'rollup-plugin-dts';
 
@@ -19,7 +17,7 @@ export default [
                 exports: 'named',
             },
         ],
-        plugins: [resolve({ extensions: ['.js', '.ts'] }), commonjs(), typescript({ tsconfig: './tsconfig.json' })],
+        plugins: [typescript({ tsconfig: './tsconfig.json' })],
     },
     {
         input: 'src/index.ts',

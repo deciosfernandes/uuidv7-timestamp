@@ -29,9 +29,16 @@ console.log(millis, date.toISOString());
 
 ## API
 
-- extractTimestampFromUuidV7(uuid: string): number — returns epoch milliseconds encoded in the UUID v7.
-- extractTimestampAsDate(uuid: string): Date — returns a Date instance.
-- extractTimestampAsISOString(uuid: string): string — returns an ISO 8601 string.
+```ts
+// Returns epoch milliseconds encoded in the UUID v7
+extractTimestampFromUuidV7(uuid: string): number
+
+// Returns a Date instance
+extractTimestampAsDate(uuid: string): Date
+
+// Returns an ISO 8601 string (UTC)
+extractTimestampAsISOString(uuid: string): string
+```
 
 ## Notes
 

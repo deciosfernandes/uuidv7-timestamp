@@ -59,4 +59,13 @@ describe('UUID v7 timestamp extractor', () => {
         expect(ms).toBe(0);
         expect(extractTimestampAsDate(uuid).toISOString()).toBe('1970-01-01T00:00:00.000Z');
     });
+
+    it('handles max 48-bit timestamp (boundary of safe integer range)', () => {
+        // ffffffffffff = 2^48 - 1 = 281474976710655, well within Number.MAX_SAFE_INTEGER
+        const timeHex = 'ffffffffffff';
+        const uuid = `${timeHex.slice(0, 8)}-${timeHex.slice(8, 12)}-7fff-8000-000000000000`;
+        const ms = extractTimestampFromUuidV7(uuid);
+        expect(ms).toBe(0xffffffffffff);
+        expect(Number.isSafeInteger(ms)).toBe(true);
+    });
 });
